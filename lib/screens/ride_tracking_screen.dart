@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'trip_completed_screen.dart';
+import '../services/request_ride_service.dart';
 
 import '../models/driver.dart';
 import '../services/driver_service.dart';
@@ -297,6 +298,58 @@ ElevatedButton.icon(
   icon: const Icon(Icons.call),
   label: const Text(
     'CALL DRIVER',
+  ),
+),
+
+const SizedBox(height: 10),
+
+ElevatedButton.icon(
+  style: ElevatedButton.styleFrom(
+    backgroundColor: Colors.red,
+  ),
+  onPressed: () async {
+
+    final success =
+        await RequestRideService.cancelRide(
+      widget.rideId,
+    );
+
+    if (!mounted) return;
+
+    if (success) {
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Ride cancelled successfully',
+          ),
+        ),
+      );
+
+      Navigator.pop(context);
+
+    } else {
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Failed to cancel ride',
+          ),
+        ),
+      );
+    }
+  },
+  icon: const Icon(
+    Icons.cancel,
+    color: Colors.white,
+  ),
+  label: const Text(
+    'CANCEL RIDE',
+    style: TextStyle(
+      color: Colors.white,
+    ),
   ),
 ),
 

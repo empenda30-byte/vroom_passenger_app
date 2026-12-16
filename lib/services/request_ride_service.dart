@@ -65,4 +65,43 @@ return null;
 }
 
   }
+
+  static Future<bool> cancelRide(
+    int rideId,
+  ) async {
+
+    try {
+
+      final response = await http.post(
+        Uri.parse(
+          'http://127.0.0.1:8000/api/cancel-ride/',
+        ),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode({
+          'ride_id': rideId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+
+        final data = jsonDecode(
+          response.body,
+        );
+
+        return data['success'] == true;
+      }
+
+      return false;
+
+    } catch (e) {
+
+      print(
+        'Cancel Ride Error: $e',
+      );
+
+      return false;
+    }
+  }
 }
