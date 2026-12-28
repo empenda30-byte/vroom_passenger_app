@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 class TripHistoryService {
 
   static const String url =
-      'http://127.0.0.1:8000/api/triphistory/';
+    'http://192.168.100.112:8001/api/triphistory/';
 
   Future<List<dynamic>> getTrips() async {
 
